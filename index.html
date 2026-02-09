@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Revolució Cubana 1959</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="app-container">
+        <header class="game-header">
+            <h1>Cròniques de la Serra Maestra</h1>
+            <div class="date-display" id="date-display">Gener, 1959</div>
+        </header>
+
+        <main class="game-board">
+            <!-- Panell d'Indicadors -->
+            <aside class="stats-panel glass-panel">
+                <h2>Indicadors d'Estat</h2>
+                <div class="stat-item">
+                    <span class="stat-label">Suport Popular</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="stat-support" style="width: 50%"></div>
+                    </div>
+                    <span class="stat-value" id="val-support">50%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Estabilitat Econòmica</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="stat-economy" style="width: 50%"></div>
+                    </div>
+                    <span class="stat-value" id="val-economy">50%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Relacions EUA</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="stat-usa" style="width: 50%"></div>
+                    </div>
+                    <span class="stat-value" id="val-usa">50%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Relacions URSS</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="stat-ussr" style="width: 10%"></div>
+                    </div>
+                    <span class="stat-value" id="val-ussr">10%</span>
+                </div>
+            </aside>
+
+            <!-- Àrea Central: Narrativa -->
+            <section class="narrative-section glass-panel">
+                <div id="event-image" class="event-image"></div>
+                <div class="narrative-content">
+                    <h2 id="event-title">L'Inici d'una Nova Era</h2>
+                    <p id="event-description">
+                        Els rebels han entrat a l'Havana. Batista ha fugit. El poble omple els carrers d'esperança, però també d'incertesa. Com a part del nou govern provisional, has de prendre les primeres decisions crucials per al futur de l'illa.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Àrea de Decisions -->
+            <section class="decision-section glass-panel">
+                <h3>Quina serà la teva acció?</h3>
+                <div class="choices-container" id="choices-container">
+                    <!-- Els botons es generaran dinàmicament -->
+                    <button class="choice-btn">Nacionalitzar empreses estrangeres immediatament</button>
+                    <button class="choice-btn">Buscar reconeixement diplomàtic dels EUA</button>
+                    <button class="choice-btn">Iniciar reforma agrària moderada</button>
+                </div>
+            </section>
+        </main>
+        
+        <div id="feedback-modal" class="feedback-modal hidden">
+            <div class="feedback-content glass-panel">
+                <h3 id="feedback-title">Conseqüències</h3>
+                <p id="feedback-text">...</p>
+                <button id="next-turn-btn" class="primary-btn">Següent Torn</button>
+            </div>
+        </div>
+
+        <div id="score-modal" class="feedback-modal hidden">
+            <div class="feedback-content glass-panel score-panel">
+                <h3>Final de la Simulació</h3>
+                <p>La història ha estat escrita. Aquest és el teu llegat:</p>
+                
+                <div class="final-stats-grid">
+                    <div class="final-stat">
+                        <span class="fs-label">Suport Popular</span>
+                        <span class="fs-value" id="fs-support">0%</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="fs-label">Economia</span>
+                        <span class="fs-value" id="fs-economy">0%</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="fs-label">EUA</span>
+                        <span class="fs-value" id="fs-usa">0%</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="fs-label">URSS</span>
+                        <span class="fs-value" id="fs-ussr">0%</span>
+                    </div>
+                </div>
+
+                <div class="final-verdict" id="final-verdict">
+                    <!-- Verdict text will go here -->
+                </div>
+
+                <button onclick="location.reload()" class="primary-btn">Tornar a Jugar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
